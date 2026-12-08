@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+artifacts/publish/
+artifacts/builds/
+artifacts/drivers/
+.dotnet-cli/
+.nuget/
+*.user
+*.suo
+*.log

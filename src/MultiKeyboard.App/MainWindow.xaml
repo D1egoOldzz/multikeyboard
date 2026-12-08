@@ -1,0 +1,40 @@
+<Window x:Class="MultiKeyboard.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="MultiKeyboard" Width="940" Height="760" MinWidth="740" MinHeight="600" Background="#171A21" Foreground="White" FontFamily="Segoe UI">
+ <Window.Resources>
+  <Style TargetType="Button"><Setter Property="Padding" Value="16,9"/><Setter Property="Margin" Value="0,6,12,6"/></Style>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+ </Window.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="32">
+  <TextBlock Text="MultiKeyboard" FontSize="32" FontWeight="SemiBold"/>
+  <TextBlock Text="Multiplayer local · Windows" Foreground="#8FA5BE" Margin="0,6,0,22"/>
+  <TextBlock Text="Como vocês vão jogar?" FontSize="20"/>
+  <ComboBox x:Name="Mode" SelectedIndex="0" Margin="0,12" Padding="8" SelectionChanged="ModeChanged">
+   <ComboBoxItem Content="Um teclado compartilhado → dois controles Xbox 360"/>
+   <ComboBoxItem Content="Dois teclados → principal convencional + secundário Xbox 360"/>
+  </ComboBox>
+  <Border Background="#222733" Padding="18"><StackPanel>
+   <TextBlock Text="Jogador 1 · WASD" FontSize="19" Foreground="#35B8F4"/>
+   <TextBlock Text="F = A (ação)   G = X (ação)   1 = Start" Margin="0,8"/>
+   <TextBlock Text="Jogador 2 · Setinhas" FontSize="19" Foreground="#63DDA6" Margin="0,10,0,0"/>
+   <TextBlock Text="O = A (ação)   P = X (ação)   Enter = Start" Margin="0,8"/>
+   <TextBlock Text="No modo de teclados separados, o secundário usa WASD + O/P + Enter. O principal mantém os comandos configurados no jogo." Foreground="#A8B5C6"/>
+  </StackPanel></Border>
+  <StackPanel x:Name="PhysicalPanel" Margin="0,14" Visibility="Collapsed">
+   <TextBlock Text="Identifique os dispositivos antes de iniciar. Os números não são salvos entre sessões."/>
+   <WrapPanel><Button x:Name="PrimaryButton" Content="1. Identificar principal" Click="IdentifyPrimary"/><Button x:Name="SecondaryButton" Content="2. Identificar secundário" Click="IdentifySecondary"/></WrapPanel>
+   <TextBlock x:Name="Identity" Text="Principal: não definido · Secundário: não definido"/>
+  </StackPanel>
+  <WrapPanel Margin="0,16">
+   <Button x:Name="StartButton" Content="Iniciar emulação" Background="#35B8F4" Click="StartClicked"/>
+   <Button x:Name="StopButton" Content="Parar / liberar teclas" Click="StopClicked"/>
+   <Button Content="Verificar requisitos" Click="CheckClicked"/>
+   <Button Content="Painel de controles" Click="OpenControls"/>
+  </WrapPanel>
+  <Border Background="#222733" Padding="18"><StackPanel>
+   <TextBlock x:Name="Status" Text="Sessão parada. Verifique os requisitos antes de começar." FontSize="16"/>
+   <TextBlock x:Name="Report" Margin="0,12,0,0" Foreground="#63DDA6"/>
+  </StackPanel></Border>
+  <TextBlock Text="Emergência: Ctrl + Alt + F12. A sessão para ao bloquear/suspender o Windows ou ao mudar dispositivos." Margin="0,18,0,8" Foreground="#FFD18A"/>
+  <TextBlock Text="Teclado compartilhado: as teclas mapeadas são capturadas de todos os teclados conectados. Alguns jogos que leem Raw Input podem ainda receber essas teclas. Ghosting/limites de teclas simultâneas dependem do teclado." Foreground="#A8B5C6"/>
+  <TextBlock Text="ViGEmBus é necessário nos dois modos. Interception e sua DLL x64 são necessários somente para separar teclados físicos. Nenhum driver é instalado automaticamente." Margin="0,10" Foreground="#A8B5C6"/>
+ </StackPanel></ScrollViewer>
+</Window>

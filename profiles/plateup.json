@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "name": "PlateUp!",
+  "controllerType": "Xbox360",
+  "captureMode": "MappedKeysOnly",
+  "oppositeDirectionPolicy": "Neutral",
+  "bindings": { "W": "LeftStickUp", "A": "LeftStickLeft", "S": "LeftStickDown", "D": "LeftStickRight", "O": "A", "P": "X", "Enter": "Start" }
+}
